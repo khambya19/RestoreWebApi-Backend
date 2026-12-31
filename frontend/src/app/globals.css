@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #35736e;
+  --color-brand-dark: #234a4a;
+  --color-surface: #f7f8fa;
+  --color-page: #f9f8ff;
+
+  /* Soft entrance when switching between login, register and forgot password */
+  --animate-form-in: form-in 0.3s ease-out;
+
+  @keyframes form-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Same keyboard focus ring for every link and button */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Keep our green and red boxes visible instead of the browser's blue autofill color */
+input:autofill {
+  transition: background-color 9999s;
+}
